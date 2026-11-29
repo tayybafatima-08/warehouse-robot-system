@@ -1,0 +1,13 @@
+# build output
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+warehouse
+wh_asan
+.vs/
+x64/
+Debug/
+Release/
+*.user
