@@ -4,7 +4,7 @@ A console-based, menu-driven C++ system that simulates an automated e-commerce w
 warehouse layout, product inventory, customer orders, a robot fleet, picking-plan generation, order execution,
 battery charging, and an undo history.
 
-> **Course:** CL2001 - Data Structures (BCS-3, Fall 2026) &nbsp;|&nbsp; **Type:** Semester Project
+> **Course:** CL2001 - Data Structures (BCS-3A, Fall 2026) &nbsp;|&nbsp; **Type:** Semester Project
 
 All core data structures are implemented **manually**. No STL containers (`vector`, `list`, `map`, `set`,
 `stack`, `queue`, `priority_queue`, ...) are used in the core logic, and memory is managed with `new` / `delete`
@@ -207,15 +207,6 @@ The supplied data satisfies the minimum requirements: 15 locations (2 packing, 2
 | Mahida Nayyar | 25F-0795 | Robots, charging, undo, execution, menus |
 
 **Section:** CS-3A
-
----
-
-## Git Workflow
-
-1. Never commit directly to `main`; create a branch: `git checkout -b feature/<name>-<task>`.
-2. Commit small and often with clear messages: `git commit -m "Add comments to Dijkstra tie-break"`.
-3. Push the branch and open a **Pull Request**; a teammate reviews and merges it.
-4. Before new work: `git checkout main && git pull`.
 
 ---
 
