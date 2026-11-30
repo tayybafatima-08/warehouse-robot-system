@@ -1,0 +1,16 @@
+# ID TYPE NAME(underscores = spaces)
+L01 PACKING Packing_North
+L02 RACK Aisle_A1
+L03 RACK Aisle_A2
+L04 RACK Aisle_B1
+L05 RACK Aisle_B2
+L06 RACK Aisle_C1
+L07 RACK Aisle_C2
+L08 RACK Aisle_D1
+L09 RACK Aisle_D2
+L10 CHARGING Charge_Bay_East
+L11 CHARGING Charge_Bay_West
+L12 PACKING Packing_South
+L13 RACK Aisle_E1
+L14 RACK Aisle_E2
+L15 RACK Aisle_F1
