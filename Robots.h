@@ -24,6 +24,7 @@ public:
     virtual double rate() const = 0;                          // battery % per distance unit
     virtual bool capacityOk(int cap) const = 0;               // type limit on capacity
     virtual string limitText() const = 0;
+
     virtual bool eligible(double orderWeight, double maxUnitWeight) const = 0;   // eligibility rule of the type
     // distance x rate x (1 + 0.5 x carried / maxCapacity)
     double legConsumption(int dist, double carried) const { return dist * rate() * (1.0 + 0.5 * carried / capacity); }
@@ -35,6 +36,7 @@ public:
     double rate() const { return 0.20; }
     bool capacityOk(int c) const { return c >= 1 && c <= 15; }
     string limitText() const { return "1-15 kg"; }
+     // Picker handles light work only: eligible if the heaviest single unit is 5 kg or less
     bool eligible(double, double maxUnit) const { return maxUnit <= 5.0; }          // no unit above 5 kg
 };
 class Carrier : public Robot {
@@ -44,6 +46,7 @@ public:
     double rate() const { return 0.25; }
     bool capacityOk(int c) const { return c >= 15 && c <= 30; }
     string limitText() const { return "15-30 kg"; }
+    // Carrier is the all-rounder, so it is eligible for every order
     bool eligible(double, double) const { return true; }
 };
 class HeavyDuty : public Robot {
@@ -53,6 +56,7 @@ public:
     double rate() const { return 0.35; }
     bool capacityOk(int c) const { return c >= 30 && c <= 60; }     // documented: above the carrier range, up to 60 kg
     string limitText() const { return "30-60 kg"; }
+    // Heavy-duty is kept for big jobs: eligible if the whole order is over 15 kg or one unit is over 10 kg
     bool eligible(double orderWeight, double maxUnit) const { return orderWeight > 15.0 || maxUnit > 10.0; }
 };
 
