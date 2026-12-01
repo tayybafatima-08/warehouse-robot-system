@@ -3,6 +3,7 @@
 #include "Robots.h"
 
 struct RQNode { Robot* robot; RQNode* next; };
+// FIFO queue: robots join at the rear and leave from the front, so the robot that waited longest charges first
 class RobotQueue {                                  // FIFO queue of robots (linked list)
     RQNode* front; RQNode* rear; int sz;
     RobotQueue(const RobotQueue&) = delete;
@@ -11,18 +12,22 @@ public:
     RobotQueue() : front(nullptr), rear(nullptr), sz(0) {}
     ~RobotQueue() { while (front) { RQNode* n = front; front = n->next; delete n; } }
     int size() const { return sz; }
+   
     bool contains(Robot* r) const { for (RQNode* n = front; n; n = n->next) if (n->robot == r) return true; return false; }
+    // add at the rear so new robots wait behind the ones already in line
     void enqueue(Robot* r) {
         RQNode* n = new RQNode{ r, nullptr };
         if (rear) rear->next = n; else front = n;
         rear = n; sz++;
     }
+     // take from the front, this is the robot that has waited the longest
     Robot* dequeue() {
         if (!front) return nullptr;
         RQNode* n = front; Robot* r = n->robot;
         front = n->next; if (!front) rear = nullptr;
         delete n; sz--; return r;
     }
+    // remove a robot from anywhere in the queue; if it was the last node, rear has to move back to prev
     bool remove(Robot* r) {
         RQNode* prev = nullptr;
         for (RQNode* n = front; n; prev = n, n = n->next) {
