@@ -36,8 +36,8 @@ public:
     double rate() const { return 0.20; }
     bool capacityOk(int c) const { return c >= 1 && c <= 15; }
     string limitText() const { return "1-15 kg"; }
-     // Picker handles light work only: eligible if the heaviest single unit is 5 kg or less
-    bool eligible(double, double maxUnit) const { return maxUnit <= 5.0; }          // no unit above 5 kg
+    // Picker handles light work only: eligible if the heaviest single unit is 5 kg or less
+    bool eligible(double, double maxUnit) const { return maxUnit <= 5.0; }   
 };
 class Carrier : public Robot {
 public:
